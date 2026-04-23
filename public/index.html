@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AtmosPhere — Smart Irrigation & Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-mood="loading">
+  <div class="scene" id="scene">
+    <img class="hero-bg" id="heroBg" alt="" aria-hidden="true" />
+    <div class="hero-tint"></div>
+    <div class="sky"></div>
+    <div class="god-rays"></div>
+    <div class="sun" id="sunOrb"></div>
+    <div class="moon" id="moonOrb"></div>
+
+    <svg class="layer mountains-far" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 280 L90 230 L180 260 L280 200 L360 250 L460 210 L560 240 L660 190 L760 240 L870 200 L980 260 L1090 220 L1200 260 L1300 210 L1440 250 L1440 400 L0 400 Z"
+        fill="url(#mFar)"/>
+      <defs>
+        <linearGradient id="mFar" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="rgba(90,115,150,.55)"/>
+          <stop offset="1" stop-color="rgba(30,40,60,.85)"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <svg class="layer mountains-mid" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 320 L120 260 L240 300 L380 220 L520 290 L660 240 L800 300 L940 250 L1080 290 L1220 260 L1360 300 L1440 280 L1440 400 L0 400 Z"
+        fill="url(#mMid)"/>
+      <defs>
+        <linearGradient id="mMid" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="rgba(50,65,90,.75)"/>
+          <stop offset="1" stop-color="rgba(15,22,36,.95)"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="clouds">
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <div class="cloud c3"></div>
+      <div class="cloud c4"></div>
+    </div>
+
+    <svg class="layer field" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 120 C 240 60 480 160 720 110 C 960 60 1200 150 1440 90 L 1440 240 L 0 240 Z"
+        fill="url(#fieldGrad)"/>
+      <defs>
+        <linearGradient id="fieldGrad" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="rgba(25,55,32,.75)"/>
+          <stop offset=".4" stop-color="rgba(14,32,18,.92)"/>
+          <stop offset="1" stop-color="rgba(6,12,8,1)"/>
+        </linearGradient>
+      </defs>
+      <g opacity=".28" stroke="rgba(200,230,180,.5)" stroke-width="1" fill="none">
+        <path d="M0 200 C 360 170 1080 230 1440 190"/>
+        <path d="M0 220 C 360 195 1080 245 1440 215"/>
+      </g>
+    </svg>
+
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 40 C 240 0 480 80 720 40 C 960 0 1200 80 1440 40"
+        stroke="rgba(255,255,255,.55)" stroke-width="1.2" fill="none"/>
+    </svg>
+
+    <div class="fx" id="fx"></div>
+    <div class="grain"></div>
+    <div class="vignette"></div>
+    <div class="scrim"></div>
+  </div>
+
+  <aside class="sidebar glass">
+    <div class="side-logo">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#e9e4ff"/>
+            <stop offset="1" stop-color="#8aa6ff"/>
+          </linearGradient>
+        </defs>
+        <path d="M6 16 Q 16 2 26 16 Q 16 30 6 16 Z M11 16 Q 16 9 21 16 Q 16 23 11 16 Z"
+          fill="url(#lg)"/>
+      </svg>
+    </div>
+    <nav class="side-nav">
+      <button class="snav active" data-view="dashboard" title="Dashboard">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <button class="snav" data-view="analytics" title="Analytics">
+        <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="snav" data-action="search" title="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="currentColor" fill="none" stroke-width="1.8"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="snav" data-view="calendar" title="Calendar">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2" stroke="currentColor" fill="none" stroke-width="1.8"/><path d="M3.5 9h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </nav>
+    <button class="snav bottom" id="logoutBtn" title="Logout">
+      <svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h12" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </aside>
+
+  <header class="topbar">
+    <div class="welcome">
+      <div class="welcome-line">Welcome</div>
+      <div class="welcome-name">Hello User!</div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="favBtn" title="Save this location"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="search-wrap">
+        <button class="icon-btn" id="searchBtn" title="Search location"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="currentColor" fill="none" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="search-panel glass" id="searchPanel" hidden>
+          <input id="searchInput" type="text" placeholder="Search city, region, or coords…" autocomplete="off"/>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+      </div>
+      <button class="icon-btn" id="refreshBtn" title="Refresh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="avatar" title="You">
+        <div class="avatar-dot"></div>
+        <span>U</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="views">
+      <!-- DASHBOARD -->
+      <section class="view view-dashboard active" data-view="dashboard">
+        <span class="pill">Weather Forecast</span>
+        <h1 class="headline">
+          <span class="h-line h-1" id="headlineTop">Reading the</span>
+          <span class="h-line h-2" id="headlineBottom">Atmosphere…</span>
+        </h1>
+        <p class="description" id="description">
+          Pulling the latest conditions from the field.
+        </p>
+        <div class="hour-strip" id="hourStrip"></div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section class="view view-analytics" data-view="analytics">
+        <span class="pill">Analytics</span>
+        <h1 class="headline an-headline">
+          <span class="h-line">Today's</span>
+          <span class="h-line h-2">Atmosphere, charted.</span>
+        </h1>
+        <div class="an-stats" id="anStats"></div>
+        <div class="an-chart glass">
+          <div class="an-chart-head">
+            <div class="an-chart-title">Temperature · 24 hrs</div>
+            <div class="an-chart-sub" id="anTempRange">—</div>
+          </div>
+          <svg class="an-svg" id="anTempSvg" viewBox="0 0 800 220" preserveAspectRatio="none"></svg>
+        </div>
+        <div class="an-chart glass">
+          <div class="an-chart-head">
+            <div class="an-chart-title">Chance of Rain · 24 hrs</div>
+            <div class="an-chart-sub" id="anRainSub">—</div>
+          </div>
+          <svg class="an-svg" id="anRainSvg" viewBox="0 0 800 200" preserveAspectRatio="none"></svg>
+        </div>
+      </section>
+
+      <!-- CALENDAR -->
+      <section class="view view-calendar" data-view="calendar">
+        <span class="pill">Calendar</span>
+        <div class="cal glass">
+          <div class="cal-head">
+            <button class="cal-nav" id="calPrev" aria-label="Previous month">
+              <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="cal-title" id="calTitle">—</div>
+            <button class="cal-nav" id="calNext" aria-label="Next month">
+              <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="cal-dow">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-legend">
+            <span><i class="today"></i>Today</span>
+            <span><i class="weekend"></i>Weekend</span>
+            <span><i class="other"></i>Other month</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="stack">
+      <div class="gcard main-card">
+        <div class="mc-loc">
+          <svg viewBox="0 0 24 24" class="pin"><path d="M12 22s7-7.58 7-13a7 7 0 1 0-14 0c0 5.42 7 13 7 13z" stroke="currentColor" fill="none" stroke-width="1.6"/><circle cx="12" cy="9" r="2.5" stroke="currentColor" fill="none" stroke-width="1.6"/></svg>
+          <span id="locName">—</span>
+        </div>
+        <div class="mc-temp">
+          <span id="mainTemp">--</span><small>°C</small>
+        </div>
+        <div class="mc-row">
+          <span><svg viewBox="0 0 24 24" class="ico"><path d="M3 12h12a3 3 0 1 0-3-3" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round"/><path d="M3 17h16a3 3 0 1 1-3 3" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round"/></svg><b id="mcWind">—</b> km/h</span>
+          <span><svg viewBox="0 0 24 24" class="ico"><path d="M12 3s-6 7-6 11a6 6 0 1 0 12 0c0-4-6-11-6-11z" stroke="currentColor" fill="none" stroke-width="1.6"/></svg><b id="mcHum">—</b>%</span>
+          <span><svg viewBox="0 0 24 24" class="ico"><path d="M7 18a5 5 0 0 1 1-9.9A6 6 0 0 1 20 10a4 4 0 0 1-1 8H8" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round"/></svg><b id="mcRain">—</b>%</span>
+        </div>
+      </div>
+
+      <div class="gcard small-card" id="soilCard">
+        <div class="sc-side">
+          <div class="sc-label">Soil Moisture</div>
+          <div class="sc-name" id="soilStatus">Data Will Display</div>
+          <div class="sc-sub" id="soilSub">once connected</div>
+        </div>
+        <div class="sc-val">
+          <div class="sc-num" id="soilVal">—</div>
+          <svg class="mini-gauge" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="26" stroke="rgba(255,255,255,.2)" fill="none" stroke-width="4"/>
+            <circle id="miniGauge" cx="32" cy="32" r="26" stroke="#7de3ff" fill="none" stroke-width="4"
+              stroke-linecap="round" stroke-dasharray="163" stroke-dashoffset="163"
+              transform="rotate(-90 32 32)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="gcard small-card" id="pumpCard">
+        <div class="sc-side">
+          <div class="sc-label">Irrigation Pump</div>
+          <div class="sc-name" id="pumpState">Data Will Display</div>
+          <div class="sc-sub" id="pumpMsg">once connected</div>
+        </div>
+        <div class="pump-orb" id="pumpOrb">
+          <div class="pump-core"></div>
+          <div class="pump-ripple"></div>
+          <div class="pump-ripple r2"></div>
+        </div>
+      </div>
+
+      <div class="gcard small-card" id="rainCard">
+        <div class="sc-side">
+          <div class="sc-label">Next 4 Hours</div>
+          <div class="sc-name" id="rainVerdict">—</div>
+          <div class="sc-sub" id="rainSub">chance of rain</div>
+        </div>
+        <div class="sc-val">
+          <div class="sc-num rain"><span id="rainPct">—</span><small>%</small></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
