@@ -23,8 +23,7 @@ const FORECAST_HOURS = 4;
 // ------------ MIDDLEWARE ------------
 app.use(cors());
 app.use(bodyParser.json());
-app.use(express.static("../public")); // serve index.html, css, js
-app.use("/images", express.static("../Images")); // mood-based hero wallpapers
+app.use(express.static("../public")); // serves index.html, css, js, and /images/*
 
 // ------------ STATE ------------
 let latestData = null; // will store last decision + sensor + weather
